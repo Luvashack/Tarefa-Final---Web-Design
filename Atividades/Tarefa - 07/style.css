@@ -1,0 +1,633 @@
+/* Variáveis centralizam a paleta aplicada em toda a interface. */
+:root {
+  --ink: #eaf1ff;
+  --muted: #a8b5cf;
+  --navy: #091323;
+  --surface: #10213b;
+  --accent: #68e1c5;
+  --line: #29415f;
+  --white: #ffffff;
+}
+
+/* Reset garante que dimensões incluam borda e preenchimento. */
+* {
+  box-sizing: border-box;
+}
+
+/* Rolagem suave melhora a navegação entre as âncoras da página. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base tipográfica e contraste geral do documento. */
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+/* Contêiner limita a largura de leitura e mantém margens laterais fluidas. */
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* Cabeçalho e menu principal. */
+.site-header {
+  background: rgba(9, 19, 35, 0.96);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-content {
+  min-height: 76px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  align-content: center;
+  gap: 24px;
+}
+
+.brand {
+  color: var(--white);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  flex: 0 1 auto;
+}
+
+.brand span,
+.brand small {
+  color: var(--accent);
+}
+
+.brand small {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  row-gap: 8px;
+  column-gap: 20px;
+  flex: 0 1 auto;
+}
+
+.site-nav a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--accent);
+}
+
+/* Hero apresenta o objetivo do guia com destaque visual. */
+.hero-section {
+  padding: 104px 0 88px;
+  background: radial-gradient(circle at 82% 20%, #1c4870 0, transparent 32%), var(--navy);
+}
+
+.hero-layout {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: space-between;
+  gap: 56px;
+  column-gap: 56px;
+  row-gap: 32px;
+}
+
+.hero-copy {
+  max-width: 720px;
+  flex: 1 1 580px;
+  align-self: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1.05;
+}
+
+.hero-copy > p:not(.eyebrow) {
+  max-width: 620px;
+  margin: 24px 0 32px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 20px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #05251f;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: transparent;
+  color: var(--accent);
+}
+
+.hero-panel {
+  width: 210px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: rgba(16, 33, 59, 0.7);
+  flex: 0 1 210px;
+  align-self: center;
+  order: 2;
+}
+
+.panel-number {
+  display: block;
+  color: var(--accent);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hero-panel p {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+/* Catálogo e cartões demonstram o Box Model e o layout flexível. */
+.catalog-section {
+  padding: 88px 0;
+  background: #0d1b30;
+}
+
+h2 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.12;
+}
+
+.section-intro {
+  max-width: 720px;
+  margin: 18px 0 40px;
+  color: var(--muted);
+}
+
+/* A grade flexível distribui cartões por espaço disponível. */
+.hardware-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  align-content: flex-start;
+  gap: 24px;
+  row-gap: 24px;
+  column-gap: 24px;
+}
+
+/* Cada cartão tem dimensões, margem, preenchimento e borda explícitos. */
+.hardware-card {
+  width: 100%;
+  min-height: 462px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--surface);
+  flex: 1 1 300px;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 300px;
+}
+
+.hardware-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  min-height: 282px;
+  margin: 0;
+  padding: 20px;
+  border-top: 4px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.hardware-card:nth-child(2n) .card-content {
+  border-top-color: #3c7792;
+}
+
+.hardware-card:nth-child(2n + 1) .card-content {
+  border-top-color: var(--accent);
+}
+
+.card-category {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hardware-card h3 {
+  margin: 0;
+  color: var(--white);
+  font-size: 1.25rem;
+}
+
+.hardware-card p:not(.card-category) {
+  margin: 12px 0 16px;
+  color: var(--muted);
+}
+
+.hardware-card dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: auto;
+}
+
+.hardware-card dl div {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: baseline;
+  min-height: 38px;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.hardware-card dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.hardware-card dd {
+  margin: 0;
+  color: var(--muted);
+  flex: 1 1 auto;
+}
+
+/* Ajustes intermediários preservam a leitura em tablets. */
+@media (max-width: 900px) {
+  .hero-section {
+    padding: 80px 0 68px;
+  }
+
+  .hero-layout {
+    gap: 36px;
+  }
+
+  .hardware-card {
+    flex-basis: 310px;
+  }
+}
+
+/* Ajustes para celulares empilham os conteúdos e reduzem espaços. */
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .header-content {
+    min-height: 0;
+    padding: 18px 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: flex-start;
+    column-gap: 16px;
+  }
+
+  .hero-section {
+    padding: 64px 0 56px;
+  }
+
+  .hero-layout {
+    gap: 28px;
+  }
+
+  .hero-copy {
+    flex-basis: 100%;
+  }
+
+  .hero-panel {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .catalog-section {
+    padding: 64px 0;
+  }
+
+  .section-intro {
+    margin-bottom: 28px;
+  }
+
+  .hardware-grid {
+    gap: 18px;
+  }
+
+  .hardware-card {
+    flex-basis: 100%;
+    min-height: 0;
+  }
+
+  .hardware-card img {
+    height: 200px;
+  }
+
+  .card-content {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-nav {
+    font-size: 0.84rem;
+    column-gap: 12px;
+  }
+
+  .hardware-card dl div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+/* Guia de montagem organiza passos e alertas de segurança. */
+.guide-section {
+  padding: 88px 0;
+  background: #132845;
+}
+
+.guide-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 44px;
+}
+
+.guide-heading > div {
+  flex: 1 1 500px;
+}
+
+.guide-heading > p {
+  flex: 1 1 300px;
+  max-width: 430px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.assembly-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assembly-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.step-number {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  place-items: center;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.assembly-step h3,
+.guide-warning h3 {
+  margin: 0;
+  color: var(--white);
+  font-size: 1.3rem;
+}
+
+.assembly-step p {
+  margin: 8px 0 12px;
+  color: var(--muted);
+}
+
+.assembly-step ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink);
+}
+
+.assembly-step li + li {
+  margin-top: 4px;
+}
+
+.guide-warning {
+  margin-top: 32px;
+  padding: 22px 26px;
+  border-left: 4px solid var(--accent);
+  background: #0d1b30;
+}
+
+.guide-warning p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .guide-section {
+    padding: 64px 0;
+  }
+
+  .guide-heading {
+    margin-bottom: 30px;
+  }
+
+  .assembly-step {
+    gap: 18px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .assembly-step {
+    flex-direction: column;
+  }
+}
+
+/* FAQ, apresentação do projeto e rodapé concluem a experiência. */
+.faq-section {
+  padding: 88px 0;
+  background: #0d1b30;
+}
+
+.faq-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px;
+}
+
+.faq-intro {
+  flex: 1 1 360px;
+}
+
+.faq-intro > p:not(.eyebrow) {
+  margin: 18px 0 28px;
+  color: var(--muted);
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--accent);
+}
+
+.button-outline:hover,
+.button-outline:focus-visible {
+  background: var(--accent);
+  color: #05251f;
+}
+
+.faq-list {
+  display: flex;
+  flex: 1 1 500px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.faq-item summary {
+  padding: 19px 22px;
+  color: var(--white);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 22px 20px;
+  color: var(--muted);
+}
+
+.about-section {
+  padding: 72px 0;
+  background: #1a3a55;
+}
+
+.about-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.about-layout > div,
+.about-layout > p {
+  flex: 1 1 380px;
+}
+
+.about-layout > p {
+  max-width: 530px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.site-footer {
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+  background: #07101d;
+}
+
+.footer-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-layout p,
+.footer-layout > a:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-layout > a:last-child {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .faq-section,
+  .about-section {
+    padding: 64px 0;
+  }
+
+  .faq-layout {
+    gap: 34px;
+  }
+
+  .about-layout {
+    align-items: flex-start;
+  }
+}

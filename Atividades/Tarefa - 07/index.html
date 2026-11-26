@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PC Builder Guide: guia educativo para conhecer componentes e montar computadores.">
+  <title>PC Builder Guide | Componentes e montagem</title>
+  <link rel="stylesheet" href="style.css">
+  <!--
+    Mapa semântico da página:
+    - o cabeçalho reúne marca e links internos;
+    - o conteúdo principal começa com a apresentação do guia;
+    - o catálogo usa artigos independentes, um por componente;
+    - cada artigo associa uma ilustração SVG local ao seu assunto;
+    - textos alternativos descrevem as ilustrações para leitores de tela;
+    - o título do cartão identifica o componente explicado;
+    - a categoria contextualiza a função do componente;
+    - o primeiro parágrafo resume o papel da peça no computador;
+    - a lista de definição apresenta critérios de compatibilidade;
+    - a ordem dos cartões não representa recomendação de compra;
+    - as imagens são esquemáticas para evitar atribuir dados a produtos reais;
+    - o guia de montagem é uma lista ordenada de etapas gerais;
+    - cada etapa inclui cuidados que ajudam a reduzir erros comuns;
+    - o aviso final reforça a consulta aos manuais dos fabricantes;
+    - o FAQ usa details e summary para respostas expansíveis sem JavaScript;
+    - a seção sobre delimita o caráter acadêmico do material;
+    - o rodapé repete a identidade e oferece retorno ao topo;
+    - os identificadores das seções são os destinos do menu de navegação;
+    - a linguagem do documento está definida como português brasileiro;
+    - a viewport permite adaptação proporcional em telas menores.
+  -->
+</head>
+<body>
+  <!-- Cabeçalho persistente com identidade visual e navegação por âncoras. -->
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#inicio" aria-label="PC Builder Guide - início">PC<span>Builder</span><small>Guide</small></a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#componentes">Componentes</a>
+        <a href="#guia">Guia de montagem</a>
+        <a href="#perguntas">FAQ</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+  <!-- Conteúdo educativo central da página. -->
+  <main>
+    <!-- Hero: introduz a proposta e direciona o visitante ao catálogo. -->
+    <section id="inicio" class="hero-section">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Aprenda antes de escolher</p>
+          <h1>Seu PC começa com decisões bem informadas.</h1>
+          <p>Entenda a função de cada peça, planeje compatibilidades e siga uma ordem de montagem segura.</p>
+          <a class="button" href="#componentes">Explorar componentes</a>
+        </div>
+        <aside class="hero-panel" aria-label="Resumo do guia">
+          <span class="panel-number">20</span>
+          <p>componentes explicados para você montar com mais confiança.</p>
+        </aside>
+      </div>
+    </section>
+    <!-- Catálogo: reúne vinte artigos de hardware com dados de consulta. -->
+    <section id="componentes" class="catalog-section">
+      <div class="container">
+        <p class="eyebrow">Catálogo essencial</p>
+        <h2>Conheça as peças do seu computador</h2>
+        <p class="section-intro">As imagens são ilustrativas. As características descrevem a categoria de forma geral, sem atribuir especificações a modelos comerciais.</p>
+        <!-- Contêiner flexível que distribui os cartões do catálogo. -->
+        <div class="hardware-grid">
+          <article class="hardware-card">
+            <img src="assets/placa-mae.webp" alt="Ilustração esquemática de uma placa-mãe">
+            <div class="card-content">
+              <p class="card-category">Base do sistema</p>
+              <!-- Explica a peça que integra as conexões do computador. -->
+              <h3>Placa-mãe</h3>
+              <p>Conecta os componentes e determina formatos, soquete do processador e conexões disponíveis.</p>
+              <dl><div><dt>Formato</dt><dd>ATX, microATX ou mini-ITX</dd></div><div><dt>Verificar</dt><dd>Soquete, chipset e memória</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/processador.webp" alt="Imagem de um processador">
+            <div class="card-content">
+              <p class="card-category">Processamento</p>
+              <!-- Explica a unidade central que executa instruções. -->
+              <h3>Processador (CPU)</h3>
+              <p>Executa instruções e coordena tarefas do sistema e dos programas.</p>
+              <dl><div><dt>Núcleos</dt><dd>Executam tarefas em paralelo</dd></div><div><dt>Verificar</dt><dd>Soquete e refrigeração</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/placa-video.webp" alt="Imagem de uma placa de vídeo">
+            <div class="card-content">
+              <p class="card-category">Gráficos</p>
+              <!-- Explica o componente dedicado ao processamento gráfico. -->
+              <h3>Placa de vídeo (GPU)</h3>
+              <p>Renderiza gráficos e acelera tarefas compatíveis, como jogos e criação visual.</p>
+              <dl><div><dt>Interface</dt><dd>Slot PCI Express</dd></div><div><dt>Verificar</dt><dd>Espaço e energia no gabinete</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/ram.webp" alt="Imagem de módulos de memória RAM">
+            <div class="card-content">
+              <p class="card-category">Memória</p>
+              <!-- Explica a memória temporária usada por programas ativos. -->
+              <h3>Memória RAM</h3>
+              <p>Armazena temporariamente dados usados pelos programas em execução.</p>
+              <dl><div><dt>Tipo</dt><dd>Compatível com a placa-mãe</dd></div><div><dt>Verificar</dt><dd>Capacidade e quantidade de slots</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/ssd.webp" alt="Imagem de uma unidade SSD">
+            <div class="card-content">
+              <p class="card-category">Armazenamento</p>
+              <!-- Explica o armazenamento em memória flash. -->
+              <h3>SSD</h3>
+              <p>Armazena sistema e arquivos em memória flash, com acesso rápido aos dados.</p>
+              <dl><div><dt>Conexão</dt><dd>SATA ou M.2 compatível</dd></div><div><dt>Verificar</dt><dd>Capacidade e encaixe físico</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/hdd.webp" alt="Imagem de um disco rígido">
+            <div class="card-content">
+              <p class="card-category">Armazenamento</p>
+              <!-- Explica o armazenamento magnético de maior capacidade. -->
+              <h3>Disco rígido (HDD)</h3>
+              <p>Guarda grandes volumes de dados em discos magnéticos, útil para arquivos extensos.</p>
+              <dl><div><dt>Conexão</dt><dd>SATA</dd></div><div><dt>Verificar</dt><dd>Baia de 3,5 polegadas</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/fonte.webp" alt="Imagem de uma fonte de alimentação">
+            <div class="card-content">
+              <p class="card-category">Energia</p>
+              <!-- Explica a distribuição de energia para o conjunto. -->
+              <h3>Fonte de alimentação</h3>
+              <p>Converte a energia da tomada e a distribui aos componentes com conectores adequados.</p>
+              <dl><div><dt>Potência</dt><dd>Dimensionada para o conjunto</dd></div><div><dt>Verificar</dt><dd>Conectores e certificação</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/cooler.webp" alt="Imagem de um cooler para processador">
+            <div class="card-content">
+              <p class="card-category">Refrigeração</p>
+              <!-- Explica a remoção de calor do processador. -->
+              <h3>Cooler de CPU</h3>
+              <p>Remove calor do processador por dissipador e ventoinha ou circuito líquido.</p>
+              <dl><div><dt>Montagem</dt><dd>Compatível com o soquete</dd></div><div><dt>Verificar</dt><dd>Altura e fluxo de ar</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/gabinete.webp" alt="Imagem de um gabinete de computador">
+            <div class="card-content">
+              <p class="card-category">Estrutura</p>
+              <!-- Explica a estrutura que organiza e protege as peças. -->
+              <h3>Gabinete</h3>
+              <p>Abriga, protege e organiza as peças, influenciando ventilação e expansão.</p>
+              <dl><div><dt>Formato</dt><dd>Compatível com a placa-mãe</dd></div><div><dt>Verificar</dt><dd>Espaço para GPU e coolers</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/monitor.webp" alt="Imagem de um monitor">
+            <div class="card-content">
+              <p class="card-category">Saída de vídeo</p>
+              <!-- Explica o periférico de saída visual. -->
+              <h3>Monitor</h3>
+              <p>Exibe a imagem gerada pelo computador para estudo, trabalho e entretenimento.</p>
+              <dl><div><dt>Painel</dt><dd>Define cores e ângulos de visão</dd></div><div><dt>Verificar</dt><dd>Resolução e conexões</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/teclado.webp" alt="Imagem de um teclado">
+            <div class="card-content">
+              <p class="card-category">Entrada</p>
+              <!-- Explica o periférico de entrada textual. -->
+              <h3>Teclado</h3>
+              <p>Permite inserir texto e comandos; há modelos de membrana e mecânicos.</p>
+              <dl><div><dt>Conexão</dt><dd>USB ou sem fio</dd></div><div><dt>Verificar</dt><dd>Layout e ergonomia</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/mouse.webp" alt="Imagem de um mouse">
+            <div class="card-content">
+              <p class="card-category">Entrada</p>
+              <!-- Explica o periférico de apontamento. -->
+              <h3>Mouse</h3>
+              <p>Controla o ponteiro e oferece botões para interagir com a interface.</p>
+              <dl><div><dt>Sensor</dt><dd>Óptico ou a laser</dd></div><div><dt>Verificar</dt><dd>Formato e conexão</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/headset.webp" alt="Imagem de um headset">
+            <div class="card-content">
+              <p class="card-category">Áudio</p>
+              <!-- Explica o periférico combinado de áudio e microfone. -->
+              <h3>Headset</h3>
+              <p>Reúne fones e microfone para ouvir conteúdos e conversar em chamadas.</p>
+              <dl><div><dt>Conexão</dt><dd>Analógica, USB ou sem fio</dd></div><div><dt>Verificar</dt><dd>Conforto e microfone</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/caixa-som.webp" alt="Imagem de caixas de som">
+            <div class="card-content">
+              <p class="card-category">Áudio</p>
+              <!-- Explica a saída de áudio para o ambiente. -->
+              <h3>Caixas de som</h3>
+              <p>Reproduzem áudio para ambientes compartilhados ou uso individual em mesa.</p>
+              <dl><div><dt>Conexão</dt><dd>P2, USB, Bluetooth ou digital</dd></div><div><dt>Verificar</dt><dd>Espaço e alimentação</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/adaptador-wifi.webp" alt="Imagem de um adaptador Wi-Fi">
+            <div class="card-content">
+              <p class="card-category">Conectividade</p>
+              <!-- Explica a conexão do computador a redes sem fio. -->
+              <h3>Adaptador Wi-Fi</h3>
+              <p>Permite conectar o computador a redes sem fio quando não há solução integrada.</p>
+              <dl><div><dt>Interface</dt><dd>PCI Express ou USB</dd></div><div><dt>Verificar</dt><dd>Padrão do roteador</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/placa-rede.webp" alt="Imagem esquemática de uma placa de rede">
+            <div class="card-content">
+              <p class="card-category">Expansão</p>
+              <!-- Explica a expansão de conectividade cabeada. -->
+              <h3>Placa de rede</h3>
+              <p>Oferece uma porta de rede cabeada ou recursos de conectividade adicionais.</p>
+              <dl><div><dt>Interface</dt><dd>PCI Express</dd></div><div><dt>Verificar</dt><dd>Slot disponível</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/pendrive.webp" alt="Imagem esquemática de um pen drive">
+            <div class="card-content">
+              <p class="card-category">Acessório</p>
+              <!-- Explica a mídia portátil para arquivos e instalação. -->
+              <h3>Pen drive</h3>
+              <p>Transporta arquivos e pode preparar uma mídia de instalação do sistema.</p>
+              <dl><div><dt>Conexão</dt><dd>USB</dd></div><div><dt>Verificar</dt><dd>Capacidade e padrão da porta</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/cabo-sata.webp" alt="Imagem esquemática de um cabo SATA">
+            <div class="card-content">
+              <p class="card-category">Conexões</p>
+              <!-- Explica a ligação de dados das unidades SATA. -->
+              <h3>Cabos SATA</h3>
+              <p>Ligam unidades SATA à placa-mãe para transferência de dados.</p>
+              <dl><div><dt>Uso</dt><dd>Dados de SSD e HDD SATA</dd></div><div><dt>Verificar</dt><dd>Quantidade de portas</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/ventoinha.webp" alt="Imagem esquemática de uma ventoinha para gabinete">
+            <div class="card-content">
+              <p class="card-category">Refrigeração</p>
+              <!-- Explica a circulação de ar dentro do gabinete. -->
+              <h3>Ventoinhas do gabinete</h3>
+              <p>Movimentam o ar para ajudar a remover calor dos componentes internos.</p>
+              <dl><div><dt>Tamanho</dt><dd>Depende dos pontos de fixação</dd></div><div><dt>Verificar</dt><dd>Direção do fluxo de ar</dd></div></dl>
+            </div>
+          </article>
+          <article class="hardware-card">
+            <img src="assets/pasta-termica.webp" alt="Imagem esquemática de um tubo de pasta térmica">
+            <div class="card-content">
+              <p class="card-category">Refrigeração</p>
+              <!-- Explica o material que melhora o contato térmico. -->
+              <h3>Pasta térmica</h3>
+              <p>Melhora o contato térmico entre processador e cooler quando aplicada corretamente.</p>
+              <dl><div><dt>Aplicação</dt><dd>Pequena quantidade na CPU</dd></div><div><dt>Verificar</dt><dd>Instruções do cooler</dd></div></dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Guia: organiza as principais etapas da montagem em sequência. -->
+    <section id="guia" class="guide-section">
+      <div class="container">
+        <div class="guide-heading">
+          <div>
+            <p class="eyebrow">Guia educativo</p>
+            <h2>Uma sequência segura para montar seu computador</h2>
+          </div>
+          <p>Leia os manuais dos componentes e trabalhe com calma em uma mesa limpa, seca e bem iluminada. Este roteiro é uma visão geral, não substitui as instruções do fabricante.</p>
+        </div>
+        <!-- Lista ordenada porque a execução das etapas possui uma progressão. -->
+        <ol class="assembly-steps">
+          <li class="assembly-step">
+            <span class="step-number">01</span>
+            <div>
+              <h3>Planeje a compatibilidade</h3>
+              <p>Confira se placa-mãe, processador, memória, armazenamento, gabinete e fonte são compatíveis entre si. Compare formatos, soquetes, conectores e espaço disponível.</p>
+              <ul>
+                <li>Separe os manuais e os parafusos corretos.</li>
+                <li>Evite trabalhar sobre superfícies que acumulam eletricidade estática.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="assembly-step">
+            <span class="step-number">02</span>
+            <div>
+              <h3>Prepare a placa-mãe</h3>
+              <p>Com a placa-mãe fora do gabinete, instale cuidadosamente o processador, a memória RAM e o SSD M.2, quando houver. Respeite as marcações de encaixe.</p>
+              <ul>
+                <li>Não force o processador no soquete.</li>
+                <li>Use os slots de memória indicados pelo manual para a configuração escolhida.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="assembly-step">
+            <span class="step-number">03</span>
+            <div>
+              <h3>Instale a refrigeração</h3>
+              <p>Aplique a pasta térmica conforme a orientação do cooler e fixe o sistema de refrigeração. Conecte a ventoinha no conector apropriado da placa-mãe.</p>
+              <ul>
+                <li>Retire películas protetoras antes de encostar o dissipador.</li>
+                <li>Não exagere na quantidade de pasta térmica.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="assembly-step">
+            <span class="step-number">04</span>
+            <div>
+              <h3>Monte no gabinete</h3>
+              <p>Instale os espaçadores corretos, posicione a placa-mãe e fixe-a sem apertar excessivamente. Depois, instale fonte, unidades de armazenamento e placa de vídeo.</p>
+              <ul>
+                <li>Confira se nenhum espaçador ficou em posição indevida.</li>
+                <li>Organize os cabos sem obstruir as ventoinhas.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="assembly-step">
+            <span class="step-number">05</span>
+            <div>
+              <h3>Conecte, teste e configure</h3>
+              <p>Faça as conexões de energia, dados e painel frontal seguindo o manual. Antes de fechar o gabinete, realize um primeiro teste e verifique a tela de configuração da placa-mãe.</p>
+              <ul>
+                <li>Confirme se ventoinhas e armazenamento são reconhecidos.</li>
+                <li>Após validar o conjunto, instale o sistema operacional e os drivers.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+        <!-- Aviso complementar que concentra as precauções de segurança. -->
+        <aside class="guide-warning">
+          <h3>Importante</h3>
+          <p>Desligue a fonte da tomada antes de conectar ou remover componentes. Se tiver dúvida sobre uma etapa, consulte o manual específico ou procure assistência técnica qualificada.</p>
+        </aside>
+      </div>
+    </section>
+    <!-- FAQ: esclarece decisões frequentes sem exigir scripts. -->
+    <section id="perguntas" class="faq-section">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">Dúvidas comuns</p>
+          <h2>Perguntas frequentes de quem está começando</h2>
+          <p>Monte sua lista com calma. A compatibilidade e a segurança da instalação são mais importantes que escolher somente pelo preço ou aparência.</p>
+          <a class="button button-outline" href="#componentes">Revisar o catálogo</a>
+        </div>
+        <!-- Cada details disponibiliza uma resposta expansível nativa do HTML. -->
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Todo computador precisa de placa de vídeo dedicada?</summary>
+            <p>Não. Alguns processadores oferecem gráficos integrados, suficientes para tarefas cotidianas e dependendo do uso. Uma placa dedicada é escolhida quando o perfil de uso exige mais desempenho gráfico.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como sei se a memória RAM é compatível?</summary>
+            <p>Consulte o manual da placa-mãe para verificar o tipo de memória aceito, a quantidade de slots e as orientações de instalação. A geração da memória precisa ser compatível com a placa-mãe.</p>
+          </details>
+          <details class="faq-item">
+            <summary>SSD e HDD podem ser usados juntos?</summary>
+            <p>Sim. Uma combinação comum é instalar o sistema e programas no SSD, reservando o HDD para arquivos maiores. Verifique portas, baias e cabos necessários.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Por que a fonte merece atenção especial?</summary>
+            <p>Ela alimenta todos os componentes. Escolha uma unidade com potência adequada, conectores necessários e procedência confiável; não dimensione o conjunto apenas pela potência anunciada.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Posso ligar o computador antes de fechar o gabinete?</summary>
+            <p>Um teste inicial é útil para conferir reconhecimento de memória, vídeo e armazenamento. Mantenha os componentes apoiados e conectados corretamente, longe de objetos metálicos soltos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- Contexto acadêmico e limites informativos do projeto. -->
+    <section id="sobre" class="about-section">
+      <div class="container about-layout">
+        <div>
+          <p class="eyebrow">Sobre o projeto</p>
+          <h2>Aprender a montar também é aprender a escolher.</h2>
+        </div>
+        <p>O PC Builder Guide é um projeto acadêmico de Web Design criado para apresentar conceitos básicos de hardware, organização visual com CSS e uma experiência responsiva. As informações são educacionais e devem ser complementadas pelos manuais dos fabricantes.</p>
+      </div>
+    </section>
+  </main>
+  <!-- Rodapé: encerra a página e facilita o retorno ao início. -->
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início do PC Builder Guide">PC<span>Builder</span><small>Guide</small></a>
+      <p>Projeto acadêmico · Tarefa 07 de Web Design</p>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
