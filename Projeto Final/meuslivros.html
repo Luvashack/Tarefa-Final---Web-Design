@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus livros | E-writter</title>
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/user-pages.css">
+</head>
+<body class="user-page">
+  <!-- Cabeçalho compartilhado com links de conta controlados pela sessão. -->
+  <header class="site-header" data-site-header></header>
+
+  <main class="user-page-main">
+    <section class="user-page-heading">
+      <span class="user-page-eyebrow">BIBLIOTECA DO AUTOR</span>
+      <h1>Meus livros</h1>
+      <p>Organize suas histórias e acompanhe suas obras.</p>
+    </section>
+
+    <section class="library-toolbar">
+      <div>
+        <h2>Suas obras</h2>
+        <p id="my-books-count" role="status" aria-live="polite">
+          Carregando suas obras...
+        </p>
+      </div>
+      <a class="user-page-primary-button" href="./book-editor.html">＋ Escrever um livro</a>
+    </section>
+
+    <!-- Feedback da consulta, independente do estado de nenhuma obra cadastrada. -->
+    <p
+      id="my-books-message"
+      class="feedback"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></p>
+    <section class="user-page-card library-empty" id="my-books-empty" hidden>
+      <div class="empty-book-icon" aria-hidden="true">📖</div>
+      <h2>Sua estante está esperando</h2>
+      <p>Quando você criar ou publicar livros, eles poderão aparecer nesta página.</p>
+      <a class="user-page-primary-button" href="./book-editor.html">Começar uma história</a>
+    </section>
+
+    <!-- Cards de obras próprias, inclusive rascunhos, com links para editar no ateliê. -->
+    <section class="book-list" id="my-books-list" aria-label="Lista dos meus livros" hidden></section>
+  </main>
+
+  <footer class="user-page-footer">E-writter — cada escritor tem uma história para contar.</footer>
+
+  <script type="module" src="./js/pages/myBooksPage.js"></script>
+  <script type="module" src="./js/components/site-layout.js"></script>
+  <script type="module" src="./js/components/library-navigation.js"></script>
+</body>
+</html>

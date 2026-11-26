@@ -1,0 +1,23 @@
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Node modules
+node_modules/
+
+# Supabase temporary files
+supabase/.temp/
